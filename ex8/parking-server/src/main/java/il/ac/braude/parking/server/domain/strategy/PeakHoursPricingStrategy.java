@@ -20,6 +20,12 @@ public class PeakHoursPricingStrategy implements PricingStrategy {
     public double calculateHourlyRate(ParkingSpotDTO spot, LocalTime requestTime) {
         // TODO 2b: Compute rate = BASE_RATE + (EV spot ? EV_SURCHARGE : 0.0).
         // If requestTime is within [08:00, 12:00) inclusive of 08:00 and exclusive of 12:00, multiply by 1.5.
-        throw new UnsupportedOperationException("TODO 2b: PeakHoursPricingStrategy.calculateHourlyRate() is not implemented yet");
-    }
+        boolean isEv = "ZONE_EV".equalsIgnoreCase(spot.zoneName()) || spot.spotId().startsWith("EV-");
+        double rate = BASE_RATE + (isEv ? EV_SURCHARGE : 0.0);
+
+        boolean isPeak = !requestTime.isBefore(PEAK_START) && requestTime.isBefore(PEAK_END);
+        if (isPeak) {
+            rate = rate * PEAK_MULTIPLIER;
+        }
+        return rate;    }
 }

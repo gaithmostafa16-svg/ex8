@@ -24,11 +24,11 @@ public class ReservedState implements ParkingSpotState {
 
     @Override
     public ParkingSpotDTO release(ParkingSpotDTO current, String studentId) {
-        // TODO 1b: Verify studentId matches current.reservedBy(); if not throw IllegalStateException.
-        // Otherwise return a new ParkingSpotDTO with status="AVAILABLE", reservedBy=null, and version+1.
-        throw new UnsupportedOperationException("TODO 1b: ReservedState.release() is not implemented yet");
+        if (!studentId.equals(current.reservedBy())) {
+            throw new IllegalStateException("Only the student who reserved this spot can release it");
+        }
+        return new ParkingSpotDTO(current.spotId(), current.zoneName(), "AVAILABLE", null, current.version() + 1);
     }
-
     @Override
     public ParkingSpotDTO markMaintenance(ParkingSpotDTO current) {
         throw new IllegalStateException("Cannot place a RESERVED spot (" + current.spotId() + ") into MAINTENANCE");

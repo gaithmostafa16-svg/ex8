@@ -20,9 +20,7 @@ public class AvailableState implements ParkingSpotState {
     @Override
     public ParkingSpotDTO reserve(ParkingSpotDTO current, String studentId) {
         // TODO 1a: Return a new ParkingSpotDTO with status="RESERVED", reservedBy=studentId, and version+1
-        throw new UnsupportedOperationException("TODO 1a: AvailableState.reserve() is not implemented yet");
-    }
-
+        return new ParkingSpotDTO(current.spotId(), current.zoneName(), "RESERVED", studentId, current.version() + 1);    }
     @Override
     public ParkingSpotDTO release(ParkingSpotDTO current, String studentId) {
         throw new IllegalStateException("Spot " + current.spotId() + " is already AVAILABLE and cannot be released");
