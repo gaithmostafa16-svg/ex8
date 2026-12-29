@@ -2,6 +2,7 @@
 **Course 61756: Software Engineering Methods | Braude College of Engineering, Karmiel**
 **Amir Sanallah: 212716773**
 **Gaith Mostafa: 327910717**
+**Kossai Habiballah: 318487519**
 
 ## Objective
 Refactor the business logic inside `parking-server` on top of the solved Exercise 7 Hibernate/JPA baseline using four GoF patterns (`State`, `Strategy` + `Factory`, `Decorator`, `Observer`), Constructor Dependency Injection (DI), and fast in-memory `JUnit 5` unit tests (`FakeParkingSpotRepository`).

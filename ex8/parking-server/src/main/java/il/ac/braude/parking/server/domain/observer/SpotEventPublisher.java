@@ -22,7 +22,9 @@ public class SpotEventPublisher {
     public void publish(SpotEvent event) {
         // TODO 6a: Notify every registered SpotEventListener with the given event.
         // Note: CopyOnWriteArrayList allows safe concurrent iteration during notifications.
-        throw new UnsupportedOperationException("TODO 6a: SpotEventPublisher.publish() is not implemented yet");
+        for (SpotEventListener listener : listeners) {
+            listener.onSpotEvent(event);
+        }
     }
 
     public int getListenerCount() {
