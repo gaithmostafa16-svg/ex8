@@ -25,13 +25,14 @@ public class AuditLogReservationDecorator implements ReservationService {
     public Optional<ParkingSpotDTO> reserveSpot(String spotId, String studentId, int expectedVersion) throws SQLException {
         // TODO 3: Delegate to this.delegate.reserveSpot(...).
         // Append "RESERVE_OK:<spotId>:<studentId>" if present, or "RESERVE_CONFLICT:<spotId>:<studentId>" if empty.
-        Optional<ParkingSpotDTO> result = delegate.reserveSpot(spotId, studentId, expectedVersion);
-        if (result.______()) {
-            auditLog.add("______:" + spotId + ":" + studentId);
+        Optional<ParkingSpotDTO> result = this.delegate.reserveSpot(spotId, studentId, expectedVersion);
+        if (result.isPresent()) {
+            auditLog.add("RESERVE_OK:" + spotId + ":" + studentId);
         } else {
-            auditLog.add("______:" + spotId + ":" + studentId);
+            auditLog.add("RESERVE_CONFLICT:" + spotId + ":" + studentId);
         }
-        return result;    }
+        return result;
+           }
 
     @Override
     public Optional<ParkingSpotDTO> releaseSpot(String spotId, String studentId) throws SQLException {

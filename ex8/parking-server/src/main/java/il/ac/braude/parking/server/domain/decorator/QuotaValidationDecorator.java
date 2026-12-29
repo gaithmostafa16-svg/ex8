@@ -30,7 +30,10 @@ public class QuotaValidationDecorator implements ReservationService {
         // TODO 4: Check activeCountProvider.applyAsInt(studentId).
         // If >= maxActivePerStudent, return Optional.empty() immediately (WITHOUT calling delegate!).
         // Otherwise delegate to this.delegate.reserveSpot(...).
-        throw new UnsupportedOperationException("TODO 4: QuotaValidationDecorator.reserveSpot() is not implemented yet");
+        if (activeCountProvider.applyAsInt(studentId) >= maxActivePerStudent) {
+            return Optional.empty();
+        }
+        return this.delegate.reserveSpot(spotId, studentId, expectedVersion);
     }
 
     @Override

@@ -107,10 +107,27 @@ public class ParkingDomainPatternsTest {
         assertEquals("AVAILABLE", fakeRepo.findById("A-02").orElseThrow().status());
     }
 
-    // TODO 5 (AI Workflow #2 - LM Studio / GitHub Copilot):
-    // Generate test05_maintenanceSpotAndQuotaReleaseRecovery() that verifies:
-    // 1) Reserving maintenance spot "A-03" returns Optional.empty() and does not mutate it.
-    // 2) After S-1001 releases "A-01", their active quota drops to 0 and they can reserve "EV-01" at version 1.
+    @Test
+    @Order(5)
+    void test05_maintenanceSpotAndQuotaReleaseRecovery() throws Exception {
+        CoreReservationService core = new CoreReservationService(fakeRepo);
+        AuditLogReservationDecorator audit = new AuditLogReservationDecorator(core);
+        ReservationService service = new QuotaValidationDecorator(audit, 1, fakeRepo::countActiveReservations);
+
+        // 1. Maintenance spot cannot be reserved and must not be mutated
+        ParkingSpotDTO maintenanceBefore = fakeRepo.findById("A-03").orElseThrow();
+        assertTrue(service.reserveSpot("A-03", "S-1001", maintenanceBefore.version()).isEmpty());
+        assertEquals(maintenanceBefore, fakeRepo.findById("A-03").orElseThrow());
+
+        // 2. Reserving and releasing A-01 resets quota to 0 and allows reserving EV-01 at version 1
+        service.reserveSpot("A-01", "S-1001", 1);
+        service.releaseSpot("A-01", "S-1001");
+        assertEquals(0, fakeRepo.countActiveReservations("S-1001"));
+
+        ParkingSpotDTO reservedEv = service.reserveSpot("EV-01", "S-1001", 1).orElseThrow();
+        assertEquals("S-1001", reservedEv.reservedBy());
+        assertEquals(2, reservedEv.version());
+    }
 
     @Test
     @Order(6)
